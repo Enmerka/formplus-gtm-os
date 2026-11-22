@@ -1,6 +1,6 @@
 # Formplus outbound GTM system
 
-**Status: v1 design, 2026-11-13. Work in progress.** Nothing here is built yet.
+**Status: v1 design, 2026-11-13. Work in progress.** The outbound steps aren't built yet. Updated 2026-11-22: the inbound signup path (HubSpot and Clay) was built and tested in Week 3; see [crm/](../../crm/README.md).
 
 Built from `context/icp/` ([icp.md](../icp/icp.md), [personas.md](../icp/personas.md), [signal-matrix.md](../icp/signal-matrix.md)) and the playbooks in `knowledge-base/playbooks/`. Company facts are cited in those files; this doc points to them.
 
@@ -36,6 +36,20 @@ Built from `context/icp/` ([icp.md](../icp/icp.md), [personas.md](../icp/persona
         |
 11 Weekly feedback (n8n + review)  learnings file, ICP and signal status updates -> back to 0
 ```
+
+### Inbound signup path: HubSpot and Clay (Week 3, built)
+
+```
+"Formplus Signup" form (HubSpot)     stands in for the app signup; contact at Lead
+        |
+HubSpot Workflow 1  --webhook (hs_object_id, email)-->  Clay "Formplus Signup: ICP Fit Check"
+        ^                                                  enrich company, apply the ICP rule
+        +---- HubSpot Update Contact / Update Company <----+  ICP fit, ICP reason, staff count
+        |
+Meets criteria -> MQL -> owner sets SQL -> HubSpot Workflow 2 -> deal (Formplus Schools) -> Opportunity -> Customer
+```
+
+HubSpot sends each signup to Clay. Clay writes the ICP result back to HubSpot, and HubSpot routes the contact. Full design: [crm/](../../crm/README.md). The flow chart below shows the outbound system only; it hasn't been redrawn with the inbound path.
 
 ### Flow chart
 
@@ -288,6 +302,8 @@ Formplus is self-serve: free to start, "No credit card required", paid plans fro
 
 **What happens:** HubSpot is the system of record. Clay and n8n write to it; step 2 reads its suppression and deal data back.
 
+**Built in Week 3 (inbound):** the lifecycle stages, the "Formplus Schools" pipeline, the ICP properties and two workflows are in [crm/](../../crm/README.md). There, HubSpot and Clay work in both directions: a HubSpot webhook sends each signup to Clay, and Clay writes ICP fit, ICP reason and staff count back with HubSpot Update Contact and Update Company. The outbound properties below are still the v1 design. OPEN: step 9's "Meeting booked" deal stage isn't in the Formplus Schools pipeline.
+
 **Tool:** HubSpot.
 
 | Object | Properties this system writes |
@@ -351,7 +367,7 @@ Formplus is self-serve: free to start, "No credit card required", paid plans fro
 
 ## Open decisions and risks
 
-- **Trial tracking:** can Formplus product signups (and the source campaign) reach HubSpot? Without this, the trial path can't be measured.
+- **Trial tracking:** can Formplus product signups (and the source campaign) reach HubSpot? Without this, the trial path can't be measured. Week 3 uses a HubSpot form, "Formplus Signup", as a stand-in ([crm/](../../crm/README.md)); real app signups still don't reach HubSpot.
 - **LinkedIn sending:** by hand or with an automation tool? Not chosen.
 - **Approver titles** in schools and mid-size companies: not in research (personas.md).
 - **Admissions template:** no named school application template in research.

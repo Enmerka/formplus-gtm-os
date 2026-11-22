@@ -15,7 +15,8 @@ Key files (everything written for Formplus so far; starter-kit files are covered
 - `context/icp/icp.md`: ICP in five layers, six segments, NGO test cell, not-a-fit list.
 - `context/icp/personas.md`: champion, economic buyer and influencer personas.
 - `context/icp/signal-matrix.md`: segment x persona angles, scored buying signals, build order and workflow tracker (v1, work in progress).
-- `context/docs/gtm-system.md`: outbound GTM system design, step by step with decisions (v1, not built).
+- `context/docs/gtm-system.md`: outbound GTM system design, step by step with decisions (v1, outbound not built), plus the inbound HubSpot and Clay path.
+- `crm/`: HubSpot CRM design for the schools motion (Week 3, built and tested): [README](crm/README.md), [lifecycle and pipeline](crm/lifecycle-and-pipeline.md), [property dictionary](crm/property-dictionary.md), [workflows](crm/workflows.md), [test results](crm/test-results.md).
 - `context/docs/case-studies.md`: every customer story: size, industry, problem, result, quote, source.
 - `context/positioning/value-proposition.md`: job, pain, gain and proof per persona.
 - `context/positioning/positioning.md`: category, target, alternatives, unique value, positioning statement.
@@ -26,7 +27,7 @@ Key files (everything written for Formplus so far; starter-kit files are covered
 - `output/campaigns/campaign-strategy.md`: 19 ranked campaign ideas with mother intent, tier, volume and difficulty.
 - `output/campaigns/workflow-candidates.md`: three candidate workflows; W1 recommended.
 - `output/campaigns/google-forms-documents-payments/workflow-spec.md`: W1 spec and copy (3 emails, 2 LinkedIn DMs), COPY-APPROVED 2026-11-13.
-- `weekly-priorities/2026-W46.md`, `work-log/2026-W46.md`: this week's priorities and change log.
+- `weekly-priorities/` and `work-log/`: one file per ISO week (latest work log: `work-log/2026-W48.md`).
 
 Not created yet: brand visuals (logo, colours, fonts), anything in `knowledge-base/learnings/` and `meetings/`.
 
@@ -42,6 +43,7 @@ Not created yet: brand visuals (logo, colours, fonts), anything in `knowledge-ba
 - `knowledge-base/learnings/`: what worked, what failed, and why. Read before planning a new campaign.
 - `meetings/`: meeting notes, one file per meeting. Read for decisions and open actions.
 - `output/campaigns/`: finished campaign assets and drafts. Read to reuse or update past work.
+- `crm/`: HubSpot lifecycle, pipeline, properties and workflows. Read before changing HubSpot or anything that writes to it.
 - `tools/`: scripts and tool configs. Read before calling or building a tool.
 - `weekly-priorities/`: one file per ISO week (YYYY-Www.md). Read at the start of every session.
 - `work-log/`: one file per ISO week, timestamped entries. Read for recent changes; write after every change.
@@ -71,7 +73,7 @@ GTM stack:
 - Clay: account and contact enrichment, signal tables, AI research columns.
 - Apollo: prospect and contact data, list building.
 - n8n: workflow automation that connects the stack.
-- HubSpot: CRM, the system of record for contacts, companies and deals.
+- HubSpot: CRM, the system of record for contacts, companies and deals. Sends signups to Clay by webhook; Clay writes the ICP results back (see `crm/`).
 - Instantly: cold email sending and sequencing.
 - Notion: read-only mirror of the Context OS, "Formplus GTM OS" (https://app.notion.com/p/418c521cbeb18193854cd6d7faebe3fa). One page per file in `context/` and `output/`, raw research excluded. GitHub is the source of truth: edit the repo files, then re-sync Notion. Connected through the project's Notion MCP (`.mcp.json`).
 
