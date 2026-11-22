@@ -27,7 +27,7 @@ Key files (everything written for Formplus so far; starter-kit files are covered
 - `output/campaigns/campaign-strategy.md`: 19 ranked campaign ideas with mother intent, tier, volume and difficulty.
 - `output/campaigns/workflow-candidates.md`: three candidate workflows; W1 recommended.
 - `output/campaigns/google-forms-documents-payments/workflow-spec.md`: W1 spec and copy (3 emails, 2 LinkedIn DMs), COPY-APPROVED 2026-11-13.
-- `weekly-priorities/` and `work-log/`: one file per ISO week (latest work log: `work-log/2026-W48.md`).
+- `weekly-priorities/` and `work-log/`: one file per ISO week (latest: `work-log/2026-W47.md`).
 
 Not created yet: brand visuals (logo, colours, fonts), anything in `knowledge-base/learnings/` and `meetings/`.
 

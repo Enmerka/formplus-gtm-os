@@ -47,7 +47,7 @@ Workflow 2 sets the amount from the contact's School staff count: Formplus month
 | Large, 200 to 500 | Platinum | $85/mo | $1,020 |
 | Unknown | none | none | No amount, plus a task "Confirm deal amount" |
 
-The amounts use monthly prices. Yearly plans are 20% cheaper ($20, $36 and $68 a month, per [company.md](../context/docs/research/company.md)), so a school that pays yearly pays less than its deal amount.
+Deal amounts are list value (monthly price x 12), on purpose. The 20% annual-billing discount ($20, $36 and $68 a month, per [company.md](../context/docs/research/company.md)) is applied at Proposal and pricing, once the school picks a billing cycle.
 
 ## Open questions (no rule yet)
 
