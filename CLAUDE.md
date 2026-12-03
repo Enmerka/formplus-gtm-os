@@ -27,7 +27,7 @@ Key files (everything written for Formplus so far; starter-kit files are covered
 - `output/campaigns/campaign-strategy.md`: 19 ranked campaign ideas with mother intent, tier, volume and difficulty.
 - `output/campaigns/workflow-candidates.md`: three candidate workflows; W1 recommended.
 - `output/campaigns/google-forms-documents-payments/workflow-spec.md`: W1 spec and copy (3 emails, 2 LinkedIn DMs), COPY-APPROVED 2026-11-13.
-- `weekly-priorities/` and `work-log/`: one file per ISO week (latest: `work-log/2026-W47.md`).
+- `weekly-priorities/` and `work-log/`: one file per ISO week (latest: `work-log/2026-W49.md`).
 
 Not created yet: brand visuals (logo, colours, fonts), anything in `knowledge-base/learnings/` and `meetings/`.
 
@@ -44,6 +44,7 @@ Not created yet: brand visuals (logo, colours, fonts), anything in `knowledge-ba
 - `meetings/`: meeting notes, one file per meeting. Read for decisions and open actions.
 - `output/campaigns/`: finished campaign assets and drafts. Read to reuse or update past work.
 - `crm/`: HubSpot lifecycle, pipeline, properties and workflows. Read before changing HubSpot or anything that writes to it.
+- `n8n/`: n8n workflows. Read n8n/CLAUDE.md before building or changing a workflow.
 - `tools/`: scripts and tool configs. Read before calling or building a tool.
 - `weekly-priorities/`: one file per ISO week (YYYY-Www.md). Read at the start of every session.
 - `work-log/`: one file per ISO week, timestamped entries. Read for recent changes; write after every change.
@@ -65,6 +66,7 @@ From the GTM starter kit (`.claude/skills/`). Method docs they read are in `know
 - Clay build guides: `clay-build-plan` turns an approved workflow spec into a step-by-step Clay build guide (Markdown) plus a swimlane flow diagram (PNG). Writes instructions only; it never touches Clay (that is `build-clay`). Its renderer needs Chrome and `pip install selenium`.
 - Clay costs and data: `calculate-costs`, `workspace-cost-audit`, `export-tables`. Pre-launch checks: `campaign-qa`.
 - Research and deliverability: `crawl4ai`, `agent-browser`, `inbox-placement-test`.
+- n8n builds (from czlonkowski/n8n-skills, MIT; see THIRD-PARTY.md): start with `using-n8n-mcp-skills`, which routes to the `n8n-*` specialist skills. They work with the `n8n-mcp` server in `.mcp.json` (docs-only: node search, templates, validation; no access to the n8n instance).
 
 ## Tools
 

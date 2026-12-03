@@ -4,6 +4,10 @@ Parts of this kit are adapted from, or work with, other open-source projects. Th
 
 ## Adapted code and content
 
+### n8n skills (`.claude/skills/n8n-*/`, `.claude/skills/using-n8n-mcp-skills/`)
+
+Copied unchanged from [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) (commit `ecdeca6`, 2026-12-03). MIT License, Copyright (c) 2025 Romuald Członkowski; see that repo's LICENSE and NOTICES. The repo's hooks were not installed.
+
 ### Rex (`tools/rex/`)
 
 MIT License. Copyright (c) 2026 Leszek Lammel. The full license is in `tools/rex/LICENSE`.
