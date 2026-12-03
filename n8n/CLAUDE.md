@@ -34,3 +34,7 @@ Build, test and fix n8n workflows for Formplus, the online form builder, sold to
 * For any AI node, use the exact model I name. If I have not named one, ask.
 * Missing data goes to review. Never score or route on a guess.
 * Confirm, never assume. If a requirement is unclear, ask.
+
+## Lessons (Week 4)
+* Clay's HTTP API body has a per-column toggle that blocks the row when the column is empty ("Some inputs missing"). Turn it off for optional fields like email, so n8n receives the row and routes it to review.
+* Sheet headers must match the field names exactly. A stray space in a header made n8n append a duplicate "reasons" column.

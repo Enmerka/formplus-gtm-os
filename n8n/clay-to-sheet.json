@@ -1,0 +1,191 @@
+{
+  "name": "Formplus · Clay to Sheet lead router",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "clay-leads",
+        "options": {}
+      },
+      "id": "6f1c2a10-1b7e-4c55-9d1a-0c8e3b2a7f01",
+      "name": "Receive Clay row",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [0, 300]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Why Code: one step checks the three required fields (a missing key counts as empty),\n// turns a text score into a number, rejects scores that are not numbers or not 0-100,\n// and writes the route and a short reason. Native nodes would need 4+ nodes for this.\nconst body = $json.body ?? {};\nconst FIELDS = ['first_name', 'last_name', 'job_title', 'company', 'email', 'linkedin_url', 'fit_score'];\nconst clean = (v) => (v === undefined || v === null) ? '' : String(v).trim();\n\nconst row = {};\nfor (const f of FIELDS) row[f] = clean(body[f]);\n\nconst missing = ['fit_score', 'email', 'company'].filter((f) => row[f] === '');\nlet route;\nlet reasons;\n\nif (missing.length > 0) {\n  route = 'review';\n  reasons = 'missing ' + missing.join(', ');\n} else {\n  const score = Number(row.fit_score);\n  if (!Number.isFinite(score)) {\n    route = 'review';\n    reasons = 'score \"' + row.fit_score + '\" not a number';\n  } else if (score < 0 || score > 100) {\n    route = 'review';\n    reasons = 'score ' + score + ' out of range';\n  } else {\n    row.fit_score = score;\n    route = score >= 70 ? 'hot' : 'other';\n    reasons = score >= 70 ? 'score ' + score + ' >= 70' : 'score ' + score + ' < 70';\n  }\n}\n\nreturn { json: { ...row, route, reasons } };"
+      },
+      "id": "6f1c2a10-1b7e-4c55-9d1a-0c8e3b2a7f02",
+      "name": "Validate and route",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Leads"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "handlingExtraData": "error"
+        }
+      },
+      "id": "6f1c2a10-1b7e-4c55-9d1a-0c8e3b2a7f03",
+      "name": "Append to Leads",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "hot",
+              "renameOutput": true,
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "b1a7c3e0-0001-4f00-8000-000000000001",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('Validate and route').item.json.route }}",
+                    "rightValue": "hot"
+                  }
+                ]
+              }
+            },
+            {
+              "outputKey": "other",
+              "renameOutput": true,
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "b1a7c3e0-0001-4f00-8000-000000000002",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('Validate and route').item.json.route }}",
+                    "rightValue": "other"
+                  }
+                ]
+              }
+            },
+            {
+              "outputKey": "review",
+              "renameOutput": true,
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "b1a7c3e0-0001-4f00-8000-000000000003",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('Validate and route').item.json.route }}",
+                    "rightValue": "review"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6f1c2a10-1b7e-4c55-9d1a-0c8e3b2a7f04",
+      "name": "Branch by route",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {},
+      "id": "6f1c2a10-1b7e-4c55-9d1a-0c8e3b2a7f05",
+      "name": "Route: hot",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [960, 120]
+    },
+    {
+      "parameters": {},
+      "id": "6f1c2a10-1b7e-4c55-9d1a-0c8e3b2a7f06",
+      "name": "Route: other",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [960, 300]
+    },
+    {
+      "parameters": {},
+      "id": "6f1c2a10-1b7e-4c55-9d1a-0c8e3b2a7f07",
+      "name": "Route: review",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [960, 480]
+    }
+  ],
+  "connections": {
+    "Receive Clay row": {
+      "main": [[{ "node": "Validate and route", "type": "main", "index": 0 }]]
+    },
+    "Validate and route": {
+      "main": [[{ "node": "Append to Leads", "type": "main", "index": 0 }]]
+    },
+    "Append to Leads": {
+      "main": [[{ "node": "Branch by route", "type": "main", "index": 0 }]]
+    },
+    "Branch by route": {
+      "main": [
+        [{ "node": "Route: hot", "type": "main", "index": 0 }],
+        [{ "node": "Route: other", "type": "main", "index": 0 }],
+        [{ "node": "Route: review", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

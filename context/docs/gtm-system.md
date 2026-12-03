@@ -51,6 +51,19 @@ Meets criteria -> MQL -> owner sets SQL -> HubSpot Workflow 2 -> deal (Formplus 
 
 HubSpot sends each signup to Clay. Clay writes the ICP result back to HubSpot, and HubSpot routes the contact. Full design: [crm/](../../crm/README.md). The flow chart below shows the outbound system only; it hasn't been redrawn with the inbound path.
 
+### n8n lead router: Clay to Google Sheet (Week 4, built)
+
+```
+Clay Week 2 People table (HTTP API column, one POST per school contact)
+        |
+n8n webhook, path clay-leads: "Formplus · Clay to Sheet lead router" (published V1)
+        |  check fit_score, email, company; score >= 70 hot, < 70 other, missing or bad data review
+        v
+Google Sheet "Formplus · n8n Leads", tab Leads (every contact, with route and reasons)
+```
+
+n8n is the first live link in the stack's automation layer: Clay sends each contact, n8n routes it and writes it to the Sheet. Rule, Fit Score and results: [crm/workflows.md](../../crm/workflows.md#n8n-formplus--clay-to-sheet-lead-router-week-4-built). Build: [n8n/](../../n8n/CLAUDE.md).
+
 ### Flow chart
 
 ![Formplus GTM system flow chart: steps 0 to 11 with decisions, exits and the weekly loop back to the Context OS](../../diagrams/formplus-gtm-system.png)

@@ -74,7 +74,7 @@ GTM stack:
 
 - Clay: account and contact enrichment, signal tables, AI research columns.
 - Apollo: prospect and contact data, list building.
-- n8n: workflow automation that connects the stack.
+- n8n: workflow automation that connects the stack. Live: Clay People table to the Google Sheet lead router (see `n8n/`).
 - HubSpot: CRM, the system of record for contacts, companies and deals. Sends signups to Clay by webhook; Clay writes the ICP results back (see `crm/`).
 - Instantly: cold email sending and sequencing.
 - Notion: read-only mirror of the Context OS, "Formplus GTM OS" (https://app.notion.com/p/418c521cbeb18193854cd6d7faebe3fa). One page per file in `context/` and `output/`, raw research excluded. GitHub is the source of truth: edit the repo files, then re-sync Notion. Connected through the project's Notion MCP (`.mcp.json`).

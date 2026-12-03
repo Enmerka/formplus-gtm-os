@@ -52,3 +52,34 @@ Every branch then runs three steps:
 - **Timeout:** a contact whose ICP fit never arrives stays at Lead, with no fit and no alert.
 - **Staff count outside 11 to 500 at SQL:** Workflow 2 has no branch for a contact the owner sets to SQL with 1 to 10 or more than 500 staff. It would fall to the workflow's default branch.
 - **Owner rotation:** who is in the rotation isn't recorded here.
+
+## n8n: "Formplus · Clay to Sheet lead router" (Week 4, built)
+
+Runs outside HubSpot, in n8n. Build file and rules: [n8n/clay-to-sheet.json](../n8n/clay-to-sheet.json), [n8n/wireframe.md](../n8n/wireframe.md), [n8n/CLAUDE.md](../n8n/CLAUDE.md).
+
+- **Trigger:** an HTTP API column on the Clay Week 2 People table POSTs each school contact to the n8n webhook, path `clay-leads`. Fields: `first_name`, `last_name`, `job_title`, `company`, `email`, `linkedin_url`, `fit_score`. Clay leaves out a field entirely when its cell is empty.
+- **Routing rule:** a school contact with a fit score of 70 or higher is **hot**, a lower score is **other**, and any contact missing a fit score, email or company goes to **review** without a guessed score. A score outside 0-100 or not a number also goes to review. A score sent as text is converted to a number first.
+- **Output:** every contact is appended to the Google Sheet "Formplus · n8n Leads", tab Leads, with `route` and a short `reasons` text (for example "score 85 >= 70", "score 40 < 70", "missing email").
+
+**How Fit Score is built in Clay** (the People table's "Fit Score" formula column, sent as `fit_score`):
+
+| Part | Points |
+|---|---|
+| ICP Pass? is true | 40 |
+| Google Form Found? | 25 |
+| PDF Found | 15 |
+| Job title contains admission, enrol, registrar, business office or operations | 20 |
+| Cap | 100 |
+| No school data (the school lookup, Company Table Data, is empty) | empty, so the contact goes to review |
+
+**What happens on each route:**
+
+| Route | Next step |
+|---|---|
+| hot | The owner reaches out first |
+| other | Nurture later |
+| review | The owner checks the data by hand |
+
+**Test results (2026-12-03):**
+- 3 fake test rows on the n8n test URL: hot (score 85), other (score 40) and review (no email key, score 75). All PASS.
+- 5 live Clay rows through the production URL: 1 hot, 2 other, 2 review (no email). PASS.

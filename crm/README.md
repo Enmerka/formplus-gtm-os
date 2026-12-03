@@ -8,7 +8,7 @@ HubSpot is the system of record ([gtm-system.md, step 10](../context/docs/gtm-sy
 |---|---|
 | [lifecycle-and-pipeline.md](lifecycle-and-pipeline.md) | The motion, the lifecycle stages and who sets them, the "Formplus Schools" deal pipeline, deal amounts |
 | [property-dictionary.md](property-dictionary.md) | Every property the motion reads or writes, with its type, values and writer; the ICP rule |
-| [workflows.md](workflows.md) | Workflow 1 (Signup to MQL) and Workflow 2 (SQL to deal), step by step; known gaps |
+| [workflows.md](workflows.md) | Workflow 1 (Signup to MQL) and Workflow 2 (SQL to deal), step by step; known gaps; the n8n Clay to Sheet lead router (Week 4) |
 | [test-results.md](test-results.md) | Test records, results, the fix made, and the dashboard reports |
 
 ## How it fits together
